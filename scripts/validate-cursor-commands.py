@@ -267,6 +267,49 @@ def scan_portable_docs() -> list[str]:
     return errors
 
 
+PLUGIN_ROOT = ROOT / "plugin"
+# Mirrors sync-plugin-package.sh: merge-open-prs host profiles stay out of the
+# package, except the generic template and its README.
+PLUGIN_PROFILES_DIR = "merge-open-prs/profiles/"
+PLUGIN_PROFILES_KEPT = {"merge-open-prs/profiles/_template.yaml", "merge-open-prs/profiles/README.md"}
+
+
+def _tree_files(root: Path) -> dict[str, bytes]:
+    if not root.is_dir():
+        return {}
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def _diff_trees(name: str, want: dict[str, bytes], have: dict[str, bytes]) -> list[str]:
+    drift = [f"{name}/{rel} missing" for rel in sorted(want.keys() - have.keys())]
+    drift += [f"{name}/{rel} extra" for rel in sorted(have.keys() - want.keys())]
+    drift += [f"{name}/{rel} differs" for rel in sorted(want.keys() & have.keys()) if want[rel] != have[rel]]
+    return drift
+
+
+def plugin_package_drift() -> list[str]:
+    """What sync-plugin-package.sh would change in plugin/, compared by content.
+
+    In Python rather than through the script's --check, which needs bash and rsync
+    (neither runs on a stock Windows) and compares sizes and times, not content."""
+    commands = _tree_files(COMMANDS_DIR)
+    contracts = {
+        rel: data
+        for rel, data in _tree_files(SKILLS_DIR).items()
+        if not rel.startswith(PLUGIN_PROFILES_DIR) or rel in PLUGIN_PROFILES_KEPT
+    }
+    drift = _diff_trees("plugin/.cursor/commands", commands, _tree_files(PLUGIN_ROOT / ".cursor" / "commands"))
+    drift += _diff_trees(
+        "plugin/.cursor/skill-contracts", contracts, _tree_files(PLUGIN_ROOT / ".cursor" / "skill-contracts")
+    )
+    if (PLUGIN_ROOT / ".cursor" / "skills").exists():
+        drift.append("plugin/.cursor/skills extra")
+    packaged = PLUGIN_ROOT / ".cursor-plugin" / "plugin.json"
+    if not packaged.is_file() or packaged.read_bytes() != PLUGIN_MANIFEST.read_bytes():
+        drift.append("plugin/.cursor-plugin/plugin.json differs")
+    return drift
+
+
 def main() -> int:
     errors: list[str] = []
     check_script = ROOT / "scripts" / "check_forbidden_org_strings.py"
@@ -278,10 +321,14 @@ def main() -> int:
     errors.extend(validate_plugin_manifest())
     errors.extend(validate_marketplace_manifest())
 
-    sync_script = ROOT / "scripts" / "sync-plugin-package.sh"
-    if sync_script.is_file():
-        if subprocess.run([str(sync_script), "--check"], check=False).returncode != 0:
-            errors.append("plugin/ package out of sync; run ./scripts/sync-plugin-package.sh")
+    drift = plugin_package_drift()
+    if drift:
+        errors.append(
+            "plugin/ package out of sync; run ./scripts/sync-plugin-package.sh ("
+            + ", ".join(drift[:5])
+            + (", ..." if len(drift) > 5 else "")
+            + ")"
+        )
 
     command_files = sorted(COMMANDS_DIR.glob("*.md"))
     if len(command_files) != EXPECTED_COMMANDS:

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format based on [Keep a
 
 ## [Unreleased]
 
+### Fixed
+
+- **Validator on Windows**: `validate-cursor-commands.py` compares `plugin/` with the catalog by content in Python instead of running `sync-plugin-package.sh --check`, which Windows could not start (a `.sh` file is not executable there) and which needs `rsync`. It names the files that drift, and `install.sh` no longer fails on Windows.
+
 ### Added
 
 - **Forbidden-name guard test**: `scripts/test_forbidden_org_strings.py` checks the digest guard catches every spelling of a name and leaves near misses clean.
