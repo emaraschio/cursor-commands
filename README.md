@@ -7,7 +7,7 @@
 
 ![A felt-lined case of identical steel dies beside a linen booklet closed with an unmarked wax seal. Caption: a contract behind every slash command.](docs/assets/hero.webp)
 
-**Production-grade Cursor slash commands:** each `/command` ships with a full agent skill contract, a behavioral eval rubric, and CI that fails if safety guards regress. Install as a [user plugin](docs/PLUGIN.md) and get the same workflows on desktop, web, CLI, and mobile.
+**Production-grade Cursor slash commands:** each `/command` ships with a full agent skill contract, a behavioral eval rubric, and CI that fails if a required safety phrase is removed. Install as a [user plugin](docs/PLUGIN.md) and get the same workflows on desktop, web, CLI, and mobile.
 
 Stable release: [`v1.6.0`](CHANGELOG.md#160---2026-08-02). Catalog: **44** commands. Not an official Cursor product.
 
