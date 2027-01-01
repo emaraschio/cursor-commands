@@ -4,7 +4,7 @@ Goal: increase GitHub stars and developer visibility for **cursor-commands** by 
 
 ## Current value prop (stranger test)
 
-One-liner (README and GitHub About, consistent): *Production-grade Cursor slash commands: each `/command` ships with a full agent skill contract, a behavioral eval rubric, and CI that fails if safety guards regress.*
+One-liner (README; the GitHub About line is a shorter one): *Production-grade Cursor slash commands: each `/command` ships with a full agent skill contract, a behavioral eval rubric, and CI that fails if a required safety phrase is removed.*
 
 Stranger verdict (post-rollout): first viewport now has badges, an illustrative demo GIF, a 60-second quickstart with transcript, and a clear install path. Still assumes Cursor familiarity; that is acceptable for this audience.
 

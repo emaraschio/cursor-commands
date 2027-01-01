@@ -1,6 +1,6 @@
 # Eval CI specification
 
-Authoritative spec for ship-gate enforcement in GitHub Actions. **Phase 2 implemented:** [run-eval-fixtures.py](../scripts/run-eval-fixtures.py), [eval-fixtures.yml](../.github/workflows/eval-fixtures.yml), `fixtures.yaml` on all 28 commands.
+Authoritative spec for ship-gate enforcement in GitHub Actions. **Phase 2 implemented:** [run-eval-fixtures.py](../scripts/run-eval-fixtures.py), [eval-fixtures.yml](../.github/workflows/eval-fixtures.yml), `fixtures.yaml` on all 44 commands.
 
 Related: [EVAL_GUIDE.md](../.cursor/docs/EVAL_GUIDE.md) (manual walks), [COMMANDS_INDEX.md](../.cursor/docs/COMMANDS_INDEX.md) (ship gate column), [ROADMAP.md](ROADMAP.md) (priority track).
 
@@ -83,7 +83,7 @@ See [EVAL_INVENTORY.md: Pilot commands](EVAL_INVENTORY.md#pilot-commands-phase-2
 
 ## Global structural checks
 
-Applied to every command in the catalog (27 today):
+Applied to every command in the catalog (44 today):
 
 | check_id | Rule |
 |----------|------|
@@ -155,7 +155,7 @@ FAIL merge-open-prs D3 pass_alignment_failed PASS line has no SKILL.md anchor
 
 Rationale: ship gate is the only enforced quality contract for prompts; without CI, the catalog is documentation-only.
 
-**Public catalog (v1.0.0+):** All 28 commands have ship-gate `fixtures.yaml` where applicable. Every ship-gate row in [EVAL_INVENTORY.md](EVAL_INVENTORY.md) is either `fixture_ready: y` with a `fixtures.yaml` entry, or `fixture_ready: n` with `class: H` and documented waiver (e.g. `merge-open-prs` Setup/H cases).
+**Public catalog (v1.0.0+):** All 44 commands have ship-gate `fixtures.yaml` where applicable. Every ship-gate row in [EVAL_INVENTORY.md](EVAL_INVENTORY.md) is either `fixture_ready: y` with a `fixtures.yaml` entry, or `fixture_ready: n` with `class: H` and documented waiver (e.g. `merge-open-prs` Setup/H cases).
 
 ---
 
